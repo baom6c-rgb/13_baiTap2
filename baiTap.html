@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Từ điển Anh - Việt</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 30px;
+        }
+        input, button {
+            padding: 5px 10px;
+            margin: 5px;
+        }
+        #result {
+            margin-top: 15px;
+            font-weight: bold;
+
+        }
+    </style>
+</head>
+<body>
+<h2>Từ điển Anh - Việt</h2>
+<label for="word">Nhập từ tiếng Anh: </label>
+<input type="text" id="word">
+<button onclick="TraCuu()">Tra cứu</button>
+
+<p id="result"></p>
+
+<script>
+    let english = ["hello", "goodbye", "cat", "dog", "apple", "book","mom", "dick"];
+    let vietnamese = ["xin chào", "tạm biệt", "mèo", "chó", "táo", "sách", "má", "con cac"];
+
+    function TraCuu() {
+        let input = document.getElementById("word").value.toLowerCase();
+        let result = "Không tìm thấy.";
+
+        for (let i = 0; i < english.length; i++) {
+            if (english[i] === input) {
+                result = english[i] + " = " + vietnamese[i];
+                break;
+            }
+        }
+
+        document.getElementById("result").innerText = result;
+    }
+</script>
+</body>
+</html>
